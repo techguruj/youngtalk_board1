@@ -1,0 +1,95 @@
+// MY2490_VM.h
+// 用于MY2490 语言模块 串口控制方式
+
+#ifndef _MY2490_VM_h
+#define _MY2490_VM_h
+
+
+#if defined(ARDUINO) && ARDUINO >= 100
+	#include "arduino.h"
+#else
+	#include "WProgram.h"
+#endif
+
+#include <SoftwareSerial.h>
+
+static SoftwareSerial mySerial(20,3); //RX TX
+
+static struct MY2490_CMD{
+		//控制指令
+		byte CMD_SOF = 0x7e;
+		byte CMD_EOF = 0XEF;
+		byte CMD_PLAY = 0X11;
+		byte CMD_PAUSE = 0x12;
+		byte CMD_NEXT	= 0x13;
+		byte CMD_PREV	= 0x14;
+		byte CMD_VolUP	= 0x15;
+		byte CMD_VolDOWN= 0x16;
+		byte CMD_RESET	= 0x19;
+		byte CMD_FFOW	= 0x1A;
+		byte CMD_FBCK	= 0x1B;
+		byte CMD_PLAYorPAUSE = 0x1C;
+		byte CMD_STOP	= 0x1E;
+		
+		//3byte设置命令
+		byte SET_VOL	= 0x31;		//0-30
+		byte SET_EQ		= 0x32;		//0-5
+		byte SET_CYCLE	= 0x33;		//0-4
+		byte SET_Folder	= 0x34;
+		byte SET_Device	= 0x35;
+		byte CMD_BUSY	= 0x38;
+		
+		//4字节命令
+		 byte SEL_SONG		= 0x41;
+		 byte SEL_FdSong	= 0x42;
+		 byte IST_SONG		= 0x43;
+		 byte IST_FdSong	= 0x44;
+		
+	} CMD_TYPE;
+
+
+
+class MY2490_VMClass
+{
+ private:
+	byte pSBUF[7]={0x7E}; //命令发送缓存
+	
+		
+ protected:
+	void send_Frame_Data( byte *pData);
+	
+	void sendCmdParameter( byte cmdType);
+	void sendCmdParameter( byte cmdType,byte *param);
+	
+	
+	
+ public:
+	MY2490_VMClass(); 
+	//MY2490_VMClass(uint8_t Rxpin,uint8_t Txpin);
+	void init();
+	byte CRC_8(byte *p,byte cNum);
+	
+	void Play();
+	void Pause();
+	void NextSong();
+	void PrevSong();
+	void Volume(bool UPorDown);
+	void Rest();
+	void FastForward();
+	void fastBackward();
+	void Start_Pause();
+	void Stop();
+	
+	void setVolume(byte Value); //0-30
+	void setEQ(byte eqV); //0-5
+	void setCycle(byte cycMod); //0-4
+	
+	void SelectSong(int songID);
+	void Sel_FdSong(byte fdID,byte songID);
+	
+	
+};
+
+//extern MY2490_VMClass MY2490_VM;
+
+#endif

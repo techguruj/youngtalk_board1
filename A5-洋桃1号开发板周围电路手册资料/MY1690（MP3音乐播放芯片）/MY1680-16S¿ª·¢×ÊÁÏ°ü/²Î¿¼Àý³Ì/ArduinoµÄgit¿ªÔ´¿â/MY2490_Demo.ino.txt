@@ -1,0 +1,49 @@
+/*
+ * MY2490_Demo.ino
+ *
+ * Created: 12/5/2016 4:50:42 PM
+ * Author: admin
+ */ 
+#include "MY2490_VM.h"
+#include <SoftwareSerial.h>
+
+MY2490_VMClass VoiceM;
+
+
+void setup()
+{
+	
+	 VoiceM.Rest();
+	 delay(1000);
+	 //VoiceM.SelectSong(1);
+	 //VoiceM.Play();  //直接开始播放
+	 VoiceM.SelectSong(5); //选择曲目2播放
+	 
+	 delay(5000);
+	 //VoiceM.Pause();
+	 VoiceM.setVolume(25);
+	 delay(2000);
+	 VoiceM.SelectSong(1); //选择曲目2播放
+}
+
+void loop()
+{
+	unsigned long nowTime = millis();
+	if(nowTime %200 == 0)
+	{
+		if(checkPin(2) == 0)
+		{
+			VoiceM.NextSong();   //播放下一首
+			delay(20);
+		}
+	}
+}
+
+
+
+unsigned char checkPin(unsigned char pinName)
+{
+	unsigned char ck=0;
+	ck = digitalRead(pinName);
+	return ck;
+}

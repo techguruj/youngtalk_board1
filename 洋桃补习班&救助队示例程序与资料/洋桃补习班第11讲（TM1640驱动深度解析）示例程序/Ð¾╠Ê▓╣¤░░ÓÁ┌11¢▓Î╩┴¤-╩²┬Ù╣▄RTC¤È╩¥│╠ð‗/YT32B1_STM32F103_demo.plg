@@ -1,0 +1,44 @@
+<html>
+<body>
+<pre>
+<h1>礦ision Build Log</h1>
+<h2>Project:</h2>
+C:\Users\DYS7\Desktop\补习班\1-2-17-数码管RTC显示程序\YT32B1_STM32F103_demo.uvproj
+Project File Date:  02/02/2018
+
+<h2>Output:</h2>
+Build target 'Target 1'
+compiling main.c...
+User\main.c(41): error:  #167: argument of type "u8 *" is incompatible with parameter of type "u8"
+User\main.c:                    TM1640_display_add(0,disp);
+User\main.c:                                         ^
+User\main.c: User\main.c: 0 warnings, 1 error
+compiling TM1640.c...
+Hardware\TM1640\TM1640.c(117): error:  #147-D: declaration is incompatible with "void TM1640_display_add(u8, u8)" (declared at line 15 of "Hardware\TM1640\TM1640.h")
+Hardware\TM1640\TM1640.c:   void TM1640_display_add(u8 address,u8 *date){       //地址自动加一模式的显示输出 
+Hardware\TM1640\TM1640.c:        ^
+Hardware\TM1640\TM1640.c(124): error:  #31: expression must have integral type
+Hardware\TM1640\TM1640.c:         TM1640_write(buff[date+i]); 
+Hardware\TM1640\TM1640.c:                           ^
+Hardware\TM1640\TM1640.c: Hardware\TM1640\TM1640.c: 0 warnings, 2 errors
+Target not created
+Build target 'Target 1'
+compiling main.c...
+compiling TM1640.c...
+Hardware\TM1640\TM1640.c(124): error:  #31: expression must have integral type
+Hardware\TM1640\TM1640.c:         TM1640_write(buff[date+i]); 
+Hardware\TM1640\TM1640.c:                           ^
+Hardware\TM1640\TM1640.c: Hardware\TM1640\TM1640.c: 0 warnings, 1 error
+Target not created
+Build target 'Target 1'
+compiling TM1640.c...
+linking...
+Program Size: Code=14218 RO-data=806 RW-data=60 ZI-data=1836  
+FromELF: creating hex file...
+"YT32B1_STM32F103_demo.axf" - 0 Error(s), 0 Warning(s).
+Build target 'Target 1'
+compiling TM1640.c...
+linking...
+Program Size: Code=14214 RO-data=806 RW-data=60 ZI-data=1836  
+FromELF: creating hex file...
+"YT32B1_STM32F103_demo.axf" - 0 Error(s), 0 Warning(s).

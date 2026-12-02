@@ -1,0 +1,171 @@
+// 
+// 
+// 
+
+#include <Arduino.h>
+#include "MY2490_VM.h"
+#include <SoftwareSerial.h>
+
+byte MY2490_VMClass::CRC_8(byte *p,byte cNum)
+{
+	byte CRC_Result = 0;
+	for(char i=0;i<cNum;i++)
+	{
+		CRC_Result ^= *p;
+		p++;
+	}
+	return CRC_Result;
+}
+
+
+
+void MY2490_VMClass::send_Frame_Data(byte *pData)
+{
+	char i;
+	unsigned char datLen = pData[0];
+	//pSBUF[1] = len;
+	
+	for( i=0;i<datLen;i++)
+	{
+		pSBUF[1+i] = *pData;
+		pData++;
+	}
+	pSBUF[datLen+1] = 0xEF;
+	
+	mySerial.write(pSBUF,datLen+2);
+	//Serial.write(pSBUF,datLen+2);
+}
+
+//暂未使用
+void MY2490_VMClass::sendCmdParameter( byte cmdType)
+{
+	unsigned char datLen = 3; //设置数据长度
+	byte pDat[datLen];
+	pDat[0] = datLen;
+	pDat[1] = cmdType;
+	pDat[2] = CRC_8(pDat,datLen-1);
+	send_Frame_Data(pDat);
+}
+
+
+void MY2490_VMClass::sendCmdParameter(byte cmdType,byte *param)
+{
+	unsigned char datLen = param[0]; //设置数据长度
+	byte pDat[datLen];
+	pDat[0] = datLen;
+	pDat[1] = cmdType;
+	for(char i=2;i<datLen-1;i++)
+	{
+		pDat[i] = param[i-1];
+	}
+	pDat[datLen-1] = CRC_8(pDat,datLen-1);
+	send_Frame_Data(pDat);
+}
+
+//播放命令
+void MY2490_VMClass::Play()
+{
+	sendCmdParameter(CMD_TYPE.CMD_PLAY);
+}
+
+void MY2490_VMClass::Pause()
+{
+	sendCmdParameter(CMD_TYPE.CMD_PAUSE);
+}
+
+void MY2490_VMClass::NextSong()
+{
+	sendCmdParameter(CMD_TYPE.CMD_NEXT);
+}
+
+void MY2490_VMClass::PrevSong()
+{
+	sendCmdParameter(CMD_TYPE.CMD_PREV);
+}
+
+void MY2490_VMClass::Volume(bool UPorDown)
+{
+	if(UPorDown)
+	{
+		sendCmdParameter(CMD_TYPE.CMD_VolUP);
+	}
+	else
+	{
+		sendCmdParameter(CMD_TYPE.CMD_VolDOWN);
+	}
+}
+
+void MY2490_VMClass::Rest()
+{
+	sendCmdParameter(CMD_TYPE.CMD_RESET);
+}
+
+void MY2490_VMClass::Start_Pause()
+{
+	sendCmdParameter(CMD_TYPE.CMD_PLAYorPAUSE);
+}
+
+void MY2490_VMClass::Stop()
+{
+	sendCmdParameter(CMD_TYPE.CMD_STOP);
+}
+
+void MY2490_VMClass::setVolume(byte Value)
+{
+	byte param[2];
+	param[0] = 4; //数据长度
+	param[1] = Value;
+	sendCmdParameter(CMD_TYPE.SET_VOL,param);
+}
+
+void MY2490_VMClass::setEQ(byte eqV)
+{
+	byte param[2];
+	param[0] = 4; //数据长度
+	param[1] = eqV;
+	sendCmdParameter(CMD_TYPE.SET_VOL,param);
+}
+
+void MY2490_VMClass::setCycle(byte cycMod)
+{
+	byte param[2];
+	param[0] = 4; //数据长度
+	param[1] = cycMod;
+	sendCmdParameter(CMD_TYPE.SET_VOL,param);
+}
+
+/*
+	选择播放歌曲ID
+*/
+void MY2490_VMClass::SelectSong(int songID)
+{
+	byte param[3];
+	param[0] = 5; //数据长度
+	param[1] = songID>>8;
+	param[2] = songID;
+	sendCmdParameter(CMD_TYPE.SEL_SONG,param);
+	
+}
+
+void MY2490_VMClass::Sel_FdSong(byte fdID,byte songID)
+{
+	byte param[3];
+	param[0] = 5; //数据长度
+	param[1] = fdID;
+	param[2] = songID;
+	sendCmdParameter(CMD_TYPE.SEL_FdSong,param);
+}
+
+ MY2490_VMClass::MY2490_VMClass()
+{
+	mySerial.begin(9600);
+}
+
+void MY2490_VMClass::init()
+{
+	mySerial.begin(9600);
+}
+
+
+
+//MY2490_VMClass MY2490_VM;

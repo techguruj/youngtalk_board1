@@ -1,0 +1,7 @@
+oled.c:31:6:OLED0561_Init	8	static
+oled.c:37:6:OLED_DISPLAY_ON	64	static
+oled.c:60:6:OLED_DISPLAY_OFF	32	static
+oled.c:67:6:OLED_DISPLAY_LIT	40	static
+oled.c:72:6:OLED_DISPLAY_CLEAR	32	static
+oled.c:87:6:OLED_DISPLAY_8x16	40	static
+oled.c:106:6:OLED_DISPLAY_8x16_BUFFER	24	static
