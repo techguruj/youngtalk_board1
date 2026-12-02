@@ -1,0 +1,49 @@
+<html>
+<body>
+<pre>
+<h1>礦ision Build Log</h1>
+<h2>Project:</h2>
+C:\Users\Administrator\Desktop\洋桃项目组项目二第二十集\YT32B1_STM32F103_demo.uvproj
+Project File Date:  05/22/2019
+
+<h2>Output:</h2>
+Build target 'Target 1'
+compiling main.c...
+.\Basic\bkp\bkp.h(9): warning:  #1-D: last line of file ends without a newline
+.\Basic\bkp\bkp.h:    #endif
+.\Basic\bkp\bkp.h:          ^
+User\main.c(1280): error:  #20: identifier "uhuot" is undefined
+User\main.c:                                            uhour[j]=uhuot[j+1];
+User\main.c:                                                     ^
+User\main.c: User\main.c: 1 warning, 1 error
+Target not created
+Build target 'Target 1'
+compiling main.c...
+.\Basic\bkp\bkp.h(9): warning:  #1-D: last line of file ends without a newline
+.\Basic\bkp\bkp.h:    #endif
+.\Basic\bkp\bkp.h:          ^
+User\main.c(1280): error:  #20: identifier "uhuor" is undefined
+User\main.c:                                            uhour[j]=uhuor[j+1];
+User\main.c:                                                     ^
+User\main.c: User\main.c: 1 warning, 1 error
+Target not created
+Build target 'Target 1'
+compiling main.c...
+.\Basic\bkp\bkp.h(9): warning:  #1-D: last line of file ends without a newline
+.\Basic\bkp\bkp.h:    #endif
+.\Basic\bkp\bkp.h:          ^
+.\Basic\bkp\bkp.h: User\main.c: 1 warning, 0 errors
+linking...
+Program Size: Code=42834 RO-data=5682 RW-data=136 ZI-data=2592  
+FromELF: creating hex file...
+"YT32B1_STM32F103_demo.axf" - 0 Error(s), 1 Warning(s).
+Build target 'Target 1'
+compiling main.c...
+.\Basic\bkp\bkp.h(9): warning:  #1-D: last line of file ends without a newline
+.\Basic\bkp\bkp.h:    #endif
+.\Basic\bkp\bkp.h:          ^
+.\Basic\bkp\bkp.h: User\main.c: 1 warning, 0 errors
+linking...
+Program Size: Code=42834 RO-data=5682 RW-data=136 ZI-data=2592  
+FromELF: creating hex file...
+"YT32B1_STM32F103_demo.axf" - 0 Error(s), 1 Warning(s).
